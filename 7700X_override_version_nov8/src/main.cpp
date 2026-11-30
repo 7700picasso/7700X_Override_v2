@@ -17,15 +17,15 @@ competition Competition;
 // define your global instances of motors and other devices here
 controller Controller = controller(primary);
 brain Brain;
-motor LF = motor(PORT2, ratio6_1, false);
-motor LB = motor(PORT3, ratio6_1, true);
-motor RF = motor(PORT4, ratio6_1, true);
-motor RB = motor(PORT12, ratio6_1, false);
-
-motor LARM = motor(PORT6, ratio18_1, true);
-motor RARM = motor(PORT10, ratio18_1, false);
+motor LF = motor(PORT3, ratio6_1, false);
+motor LB = motor(PORT4, ratio6_1, true);
+motor RF = motor(PORT6, ratio6_1, true);
+motor RB = motor(PORT7, ratio6_1, false);
+inertial gyroSensor = inertial(PORT9);
+motor LARM = motor(PORT11, ratio18_1, true);
+motor RARM = motor(PORT19, ratio18_1, false);
 motor CL = motor(PORT1, true);
-inertial gyroSensor = inertial(PORT5);
+
 digital_out Claw = digital_out(Brain.ThreeWirePort.A);
 // int lspeed = 0;
 // int rspeed = 0;
@@ -371,56 +371,20 @@ void autonomous(void) {
         //LEFT SIDE 15 SEC AUTON
 
         //toggle
+        //THIS CODE FOR TOGGLE WORKS, DO NOT CHANGE
         Claw.set(true);
-        liftArmUp(40, 500); 
-        liftArmDown(80,600);
-        drive(-20,-20,30); 
-        liftArmUp(40, 800); 
-        // liftArmUp(80, 500); 
-        // liftArmDown(80,500); 
-        // liftArmUp(100, 500); 
-        // inchDriveP(-1);
-    //   liftArmUp(60, 900); 
-    //   inchDriveP(5);
-    //   wait(200, msec);
-    //   liftArmDown(40, 660); 
-    //   wait(200, msec);
+        liftArmUp(40, 400); 
+        liftArmDown(80,450);
+        drive(-10,-10,15); 
+        liftArmUp(40, 350); 
+        driveBrake();
 
         //go to alliance goal on the left side
-    //   inchDriveP(-5.7);
-    //   liftArmUp(25, 400 );
-    //   wait(300,msec);
-    //   driveBrake(); 
-    //   inchDriveP(19.7);
-    //   liftArmDown(40, 350);
-    //   gyroTurningP(86);
-    //   inchDriveP(15.2);
-    //   liftArmDown(30,350);
-    //   wait(100,msec);
+        inchDriveP(14);
+        gyroTurningP(-90);
+
 
         //go to LOADER on the left side
-
-      // wait(100,msec);
-      // inchDriveP(-16.1);
-      //  gyroTurningP(-90);
-      // inchDriveP(8); 
-      //  wait(20,msec);
-      // gyroTurningP(89);
-      //  wait (300,msec);
-      //  inchDriveP(56);
-      //    wait(20,msec);
-      //  gyroTurningP(83);
-      //  wait(20,msec);
-      //  inchDriveP(25);
-      //  wait(20,msec);
-      //  closeClaw();
-      //  wait(20,msec);
-      //  inchDriveP(-20);
-      // liftArmUp(50, 500);
-      //  gyroTurningP(180);
-      //  inchDriveP(1);
-      //  liftArmDown(50, 470);
-      //  openClaw();
 
       break;
 
@@ -430,6 +394,7 @@ void autonomous(void) {
       //close claw
 
       //toggle
+
       liftArmUp(100, 400);
       stopLift(); 
       liftArmDown(50,600);
