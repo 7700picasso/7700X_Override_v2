@@ -26,7 +26,7 @@ motor LARM = motor(PORT6, ratio18_1, true);
 motor RARM = motor(PORT10, ratio18_1, false);
 motor CL = motor(PORT1, true);
 inertial gyroSensor = inertial(PORT5);
-digital_out Toggle = digital_out(Brain.ThreeWirePort.A);
+digital_out Claw = digital_out(Brain.ThreeWirePort.A);
 // int lspeed = 0;
 // int rspeed = 0;
 bool ArmPressed = false;
@@ -35,6 +35,7 @@ double gearRatio = 0.6;
 double wheelSize = 3.25;
 double circumference = pi * gearRatio * wheelSize;
 bool TogglePressed = false;
+bool clawPressed = false;
 
 
 void drive(double lspeed, double rspeed, double wt){
@@ -75,6 +76,9 @@ void liftArmUp(float speed, int wt){
 	  LARM.spin(fwd, speed, pct);
     RARM.spin(fwd, speed, pct);
     wait(wt, msec);
+    wait(wt, msec);
+    LARM.stop(hold); 
+    RARM.stop(hold); 
     
 
 }
@@ -93,9 +97,19 @@ void stopLift(){
   RARM.stop(brake); 
 }
 
-void toggleToggle(){
-	TogglePressed = !TogglePressed;
-	Toggle.set(TogglePressed);
+void toggleClaw(){
+  // printf("toggling Claw\n");
+	// TogglePressed = !TogglePressed;  
+  // Toggle.set(TogglePressed);
+
+  printf("Claw Button Pressed\n");
+  
+  if(clawPressed == false){
+    Claw.set(true); //
+  }else if (clawPressed == true){
+     Claw.set(false);
+  }
+  clawPressed = !clawPressed;
 }
 
 // void ToggleUp(){
@@ -138,7 +152,7 @@ void gyroTurningP(double target){
 
 
 
-int selectedAuton = 4; // 0 = None, 1 = Red 1, 2 = Red 1.5, 2 = Red , 3 = Blue 1, 4 = Blue 2, 5 = Do Nothing
+int selectedAuton = 2; // 0 = None, 1 = Red 1, 2 = Red 1.5, 2 = Red , 3 = Blue 1, 4 = Blue 2, 5 = Do Nothing
 
 // ============================================================================
 // 2. AUTON SELECTOR FUNCTIONS
@@ -313,70 +327,80 @@ void pre_auton(void) {
 void autonomous(void) {
   switch (selectedAuton) {
     case 1:
-    //right side RED Auton
-    //toggle, score pin & go to loader
-	
+    //RIGHT SIDE 15 SEC Auton
+      
       //toggle
-      liftArmUp(50, 800); //toggling 
-      inchDriveP(5);
-      wait(200, msec);
-      liftArmDown(50, 800); //reseting
-      wait(200, msec);
-      inchDriveP(-5.75); 
-      liftArmUp(50, 800); //toggling
-      LF.spin(forward, -5, pct);
-      LB.spin(forward, -5, pct);
-      RF.spin(forward, -5, pct);	
-      RB.spin(forward, -5, pct);
-      wait(300,msec);
-      driveBrake(); 
-      inchDriveP(5); // moving out of the way of the toggle
-      liftArmDown(20, 750); 
-      inchDriveP(23.5); //moving into position to turn
-      wait(20,msec);
-      gyroTurningP(89); //turning
-      wait (300,msec);
-      inchDriveP(56); //heading toward the loader
-      wait(20,msec);
-      gyroTurningP(83); //turning toward the loader
-      wait(20,msec);
-      inchDriveP(25.5); //driving into the loader
-      wait(20,msec);
-      closeClaw(); //closing the claw on the cup
-      wait(20,msec);
-      inchDriveP(-20); //backing up
-      liftArmUp(50, 500); //preparing arm
-      gyroTurningP(170); //turning around
+      liftArmUp(60,500);
+      liftArmDown(60,500);
+      // liftArmUp(50, 800); //toggling 
+      // inchDriveP(5);
+      // wait(200, msec);
+      // liftArmDown(50, 800); //reseting
+      // wait(200, msec);
+      // inchDriveP(-5.75); 
+      // liftArmUp(50, 800); //toggling
+      // wait(300,msec);
+      // driveBrake(); 
+      
+      //go to goal & score
+      // inchDriveP(5); // moving out of the way of the toggle
+      // liftArmDown(20, 750); 
+      // inchDriveP(23.5); //moving into position to turn
+      // wait(20,msec);
+      // gyroTurningP(89); //turning
+      // wait (300,msec);
 
+      //go to loader & get a cup
+      // inchDriveP(56); //heading toward the loader
+      // wait(20,msec);
+      // gyroTurningP(83); //turning toward the loader
+      // wait(20,msec);
+      // inchDriveP(25.5); //driving into the loader
+      // wait(20,msec);
+      // closeClaw(); //closing the claw on the cup
+      // wait(20,msec);
+
+      //go to alliance goal
+      // inchDriveP(-20); //backing up
+      // liftArmUp(50, 500); //preparing arm
+      // gyroTurningP(170); //turning around
       break;
       
       case 2:
-    //right side RED Auton
-    //toggle and go to loader
-    CL.setPosition(0,degrees);
-      CL.spinToPosition(-30,degrees);
-      inchDriveP(1);
-      liftArmUp(60, 900); 
-      inchDriveP(5);
-      wait(200, msec);
-      liftArmDown(40, 660); 
-      wait(200, msec);
-      inchDriveP(-5.7);
-      liftArmUp(25, 400 );
-      LF.spin(forward, -5, pct);
-      LB.spin(forward, -5, pct);
-      RF.spin(forward, -5, pct);	
-      RB.spin(forward, -5, pct);
-      wait(300,msec);
-      driveBrake(); 
-      inchDriveP(19.7);
-      liftArmDown(40, 350);
-      gyroTurningP(86);
-      inchDriveP(15.2);
-      liftArmDown(30,350);
-      wait(100,msec);
-      CL.spinToPosition(30,degrees);
-      wait(100,msec);
+
+        //LEFT SIDE 15 SEC AUTON
+
+        //toggle
+        Claw.set(true);
+        liftArmUp(40, 500); 
+        liftArmDown(80,600);
+        drive(-20,-20,30); 
+        liftArmUp(40, 800); 
+        // liftArmUp(80, 500); 
+        // liftArmDown(80,500); 
+        // liftArmUp(100, 500); 
+        // inchDriveP(-1);
+    //   liftArmUp(60, 900); 
+    //   inchDriveP(5);
+    //   wait(200, msec);
+    //   liftArmDown(40, 660); 
+    //   wait(200, msec);
+
+        //go to alliance goal on the left side
+    //   inchDriveP(-5.7);
+    //   liftArmUp(25, 400 );
+    //   wait(300,msec);
+    //   driveBrake(); 
+    //   inchDriveP(19.7);
+    //   liftArmDown(40, 350);
+    //   gyroTurningP(86);
+    //   inchDriveP(15.2);
+    //   liftArmDown(30,350);
+    //   wait(100,msec);
+
+        //go to LOADER on the left side
+
+      // wait(100,msec);
       // inchDriveP(-16.1);
       //  gyroTurningP(-90);
       // inchDriveP(8); 
@@ -397,16 +421,53 @@ void autonomous(void) {
       //  inchDriveP(1);
       //  liftArmDown(50, 470);
       //  openClaw();
-      
 
       break;
 
     case 3:
-      CL.setBrake(hold); 
-      //LEFT SIDE OF RED ALLIANCE - 15secs
 
+      //SKILLS AUTON
+      //close claw
+
+      //toggle
+      liftArmUp(100, 400);
+      stopLift(); 
+      liftArmDown(50,600);
+      stopLift(); 
+      liftArmUp(100, 800);
+      stopLift(); 
+      liftArmDown(50,950);
+      stopLift();
+      
+
+      //go to alliance goal
+      inchDriveP(13);
+      wait(300,msec);
+      liftArmDown(20,550);
+      //open claw
+      wait(150,msec);
+
+      //get pin and cup
+      inchDriveP(-10);
+      gyroTurningP(-40);
+      inchDriveP(20);
+      gyroTurningP(30);
+      inchDriveP(11);
+      //close claw
+      wait(300,msec);
+
+      //score on goal
+      gyroTurningP(130);
+      liftArmUp(100, 600);
+      inchDriveP(8);
+      liftArmDown(100,800);
+      wait(300,msec);
+      //open claw
+
+
+      ///// different version ?????
       //lift goes up
-     /* inchDriveP(10);
+      /* inchDriveP(10);
       wait(500, msec);
       //lift goes down
       inchDriveP(-10);
@@ -423,14 +484,7 @@ void autonomous(void) {
       gyroTurningP(160); // gyroturning is slightly off */
       
       //close the claw 
-      CL.spin(forward, 100, pct ); 
-      wait(250,msec);
-      CL.stop(hold); //q
-      //drive forward
-    inchDriveP(16);
-      //turn right
-    gyroTurningP(89);
-    
+      
 
       //lift up
       liftArmUp(40,400);
@@ -441,9 +495,7 @@ void autonomous(void) {
       //lift down and open claw 
       liftArmDown(40,2000);
       wait(2,msec);
-      CL.spin(reverse, 70, pct);
-      wait(250,msec);
-      CL.stop(brake);
+
 
 
       //back up 
@@ -471,84 +523,11 @@ void autonomous(void) {
        wait(250,msec);
        LARM.stop(brake); 
        RARM.stop(brake);
-       inchDriveP(4);
+       inchDriveP(4);      
       break;
-
 
     case 4:
-      // Skills Version #2
-      //toggle
-      CL.spinToPosition(-250, degrees);
-      liftArmUp(100, 400);
-       stopLift(); 
-      liftArmDown(50,600);
-      stopLift(); 
-      liftArmUp(100, 800);
-      stopLift(); 
-      liftArmDown(50,950);
-      stopLift(); 
-      //go to alliance goal
-      inchDriveP(13);
-      wait(300,msec);
-      liftArmDown(20,550);
-      CL.spinToPosition(250, degrees);
-      wait(150,msec);
-
-      //get pin and cup
-      inchDriveP(-10);
-      gyroTurningP(-40);
-      inchDriveP(20);
-      gyroTurningP(30);
-      inchDriveP(11);
-      CL.spinToPosition(-250, degrees);
-      wait(300,msec);
-
-      //score on goal
-      gyroTurningP(130);
-      liftArmUp(100, 600);
-      inchDriveP(8);
-      liftArmDown(100,800);
-      wait(300,msec);
-      CL.spinToPosition(250, degrees);
-      
-
-
-
-      break;
-
-    case 5:
-      //skills version #1
-      CL.setPosition(0,degrees);
-      CL.spinToPosition(-150,degrees,false);
-      inchDriveP(1);
-      liftArmUp(60, 900); 
-      inchDriveP(17);
-      wait(200, msec);
-      // liftArmDown(40, 600); 
-      // wait(200, msec);
-      // inchDriveP(-2.75);
-      // liftArmUp(60,800);
-      // inchDriveP(-3);
-      LF.spin(forward, -5, pct);
-      LB.spin(forward, -5, pct);
-      RF.spin(forward, -5, pct);	
-      RB.spin(forward, -5, pct);
-      // wait(300,msec);
-      // driveBrake(); 
-      // inchDriveP(18);
-      // liftArmDown(40, 500);
-      gyroTurningP(-86);
-      inchDriveP(14.5);
-      liftArmDown(40,800);
-      wait(100,msec);
-      CL.spinToPosition(30,degrees);
-      wait(100,msec);     
-       break;
-
-    case 6:
-    liftArmUp(50, 1000); 
-    liftArmDown(50, 2000); 
-    default:
+      default:
       // Do nothing / Safe mode
       break;
   }
@@ -575,15 +554,16 @@ void usercontrol(void){
 	
 	updateMotorMonitor();
 
-    if(Controller.ButtonL1.pressing()){
-		CL.spin(reverse, 100, pct); 
-	}
-	else if (Controller.ButtonL2.pressing() ){
-		CL.spin(fwd, 100, pct); 
-	}
-	else { 
-		CL.stop(brake); 
-	}
+  
+  //   if(Controller.ButtonL1.pressing()){
+	// 	CL.spin(reverse, 100, pct); 
+	// }
+	// else if (Controller.ButtonL2.pressing() ){
+	// 	CL.spin(fwd, 100, pct); 
+	// }
+	// else { 
+	// 	CL.stop(brake); 
+	// }
 
 	if(Controller.ButtonR1.pressing()){
 		LARM.spin(fwd, 100, pct); 
@@ -597,13 +577,18 @@ void usercontrol(void){
 		RARM.stop(brake); 
 	}
 
-	Controller.ButtonA.pressed(toggleToggle);
-	// if(Controller.ButtonDown.pressing() ){
-	// 	Toggle.close();
-	// }
-	// else if(Controller.ButtonLeft.pressing() ){
-	// 	Toggle.open();
-	// }
+  //Controller.ButtonL2.pressed(toggleClaw);
+	
+	if(Controller.ButtonL1.pressing() ){
+    if(clawPressed == false){
+      Claw.set(true);
+      wait(500, msec);
+    }else if (clawPressed == true){
+      Claw.set(false);
+      wait(500, msec);
+    }
+    clawPressed = !clawPressed;  
+  }
 	
 	
     int Lspeed = Controller.Axis3.position();
