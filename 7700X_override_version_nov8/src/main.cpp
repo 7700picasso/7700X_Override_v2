@@ -376,12 +376,16 @@ void autonomous(void) {
         liftArmUp(40, 400); 
         liftArmDown(80,450);
         drive(-10,-10,15); 
-        liftArmUp(40, 350); 
+        liftArmUp(40, 400); 
         driveBrake();
 
         //go to alliance goal on the left side
-        inchDriveP(14);
+        inchDriveP(16);
         gyroTurningP(-90);
+        
+        inchDriveP(10);
+        liftArmDown(80,500);
+        Claw.set(false);
 
 
         //go to LOADER on the left side
