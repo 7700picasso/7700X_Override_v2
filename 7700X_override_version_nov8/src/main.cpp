@@ -330,8 +330,20 @@ void autonomous(void) {
     //RIGHT SIDE 15 SEC Auton
       
       //toggle
-      liftArmUp(60,500);
-      liftArmDown(60,500);
+        //THIS CODE FOR TOGGLE WORKS, DO NOT CHANGE
+        Claw.set(true);
+        wait(100, msec);
+        liftArmUp(40, 400); 
+        liftArmDown(80,450);
+        drive(-10,-10,15); 
+        liftArmUp(30, 350); 
+        driveBrake();
+        inchDriveP(18);
+        gyroTurningP(90);
+        inchDriveP(13.2);
+        liftArmDown(35, 700);
+        wait(100, msec);
+        Claw.set(false);
       // liftArmUp(50, 800); //toggling 
       // inchDriveP(5);
       // wait(200, msec);
@@ -372,22 +384,34 @@ void autonomous(void) {
 
         //toggle
         //THIS CODE FOR TOGGLE WORKS, DO NOT CHANGE
+        // Claw.set(true);
+        // liftArmUp(40, 400); 
+        // liftArmDown(80,450);
+        // drive(-10,-10,15); 
+        // liftArmUp(40, 400); 
+        // driveBrake();
+
+        // //go to alliance goal on the left side
+        // inchDriveP(16);
+        // gyroTurningP(90);
+        
+        // inchDriveP(10);
+        // liftArmDown(80,500);
+        // Claw.set(false);
         Claw.set(true);
+        wait(100, msec);
         liftArmUp(40, 400); 
         liftArmDown(80,450);
         drive(-10,-10,15); 
-        liftArmUp(40, 400); 
+        liftArmUp(30, 350); 
         driveBrake();
-
-        //go to alliance goal on the left side
-        inchDriveP(16);
+        inchDriveP(18);
         gyroTurningP(-90);
-        
-        inchDriveP(10);
-        liftArmDown(80,500);
+        inchDriveP(20.8);
+        liftArmDown(35, 650);
+        wait(100, msec);
         Claw.set(false);
-
-
+        inchDriveP(-6);
         //go to LOADER on the left side
 
       break;
