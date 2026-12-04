@@ -152,7 +152,7 @@ void gyroTurningP(double target){
 
 
 
-int selectedAuton = 2; // 0 = None, 1 = Red 1, 2 = Red 1.5, 2 = Red , 3 = Blue 1, 4 = Blue 2, 5 = Do Nothing
+int selectedAuton = 5; // 0 = None, 1 = Red 1, 2 = Red 1.5, 2 = Red , 3 = Blue 1, 4 = Blue 2, 5 = Do Nothing
 
 // ============================================================================
 // 2. AUTON SELECTOR FUNCTIONS
@@ -160,7 +160,7 @@ int selectedAuton = 2; // 0 = None, 1 = Red 1, 2 = Red 1.5, 2 = Red , 3 = Blue 1
 
 // Draws the 5 auton buttons on the LEFT half of the screen
 void drawAutonButtons() {
-  const char* autonNames[] = {"RED 1","RED 1.5", "RED 2", "BLUE 1", "BLUE 2", "SKILLS"};
+  const char* autonNames[] = {"RED 1","RED 2", "BLUE 1", "BLUE 2", "SKILLS", "DEFAULT"};
   Brain.Screen.setFont(fontType::mono20);
 
   for (int i = 0; i < 6; i++) {
@@ -327,7 +327,7 @@ void pre_auton(void) {
 void autonomous(void) {
   switch (selectedAuton) {
     case 1:
-    //RIGHT SIDE 15 SEC Auton
+    //RED RIGHT SIDE 15 SEC Auton
       
       //toggle
         //THIS CODE FOR TOGGLE WORKS, DO NOT CHANGE
@@ -380,7 +380,7 @@ void autonomous(void) {
       
       case 2:
 
-        //LEFT SIDE 15 SEC AUTON
+        //RED LEFT SIDE 15 SEC AUTON
 
         //toggle
         //THIS CODE FOR TOGGLE WORKS, DO NOT CHANGE
@@ -405,56 +405,113 @@ void autonomous(void) {
         drive(-10,-10,15); 
         liftArmUp(30, 350); 
         driveBrake();
-        inchDriveP(18);
+        inchDriveP(17.5);
         gyroTurningP(-90);
         inchDriveP(20.8);
         liftArmDown(35, 650);
         wait(100, msec);
         Claw.set(false);
-        inchDriveP(-6);
         //go to LOADER on the left side
 
       break;
 
     case 3:
+      
+        Claw.set(true);
+        wait(100, msec);
+        liftArmUp(40, 400); 
+        liftArmDown(80,450);
+        drive(-10,-10,15); 
+        liftArmUp(30, 350); 
+        driveBrake();
+        inchDriveP(18);
+        gyroTurningP(90);
+        inchDriveP(13.2);
+        liftArmDown(35, 700);
+        wait(100, msec);
+        Claw.set(false);
+      break;
+
+    
+    case 4:
+        
+        Claw.set(true);
+        wait(100, msec);
+        liftArmUp(40, 400); 
+        liftArmDown(80,450);
+        drive(-10,-10,15); 
+        liftArmUp(30, 350); 
+        driveBrake();
+        inchDriveP(17.5);
+        gyroTurningP(-90);
+        inchDriveP(20.8);
+        liftArmDown(35, 650);
+        wait(100, msec);
+        Claw.set(false);
+      break;
 
       //SKILLS AUTON
       //close claw
 
       //toggle
 
-      liftArmUp(100, 400);
-      stopLift(); 
-      liftArmDown(50,600);
-      stopLift(); 
-      liftArmUp(100, 800);
-      stopLift(); 
-      liftArmDown(50,950);
-      stopLift();
+    case 5:
+        Claw.set(true);
+        wait(100, msec);
+        liftArmUp(40, 400); 
+        liftArmDown(80,450);
+        drive(-10,-10,15); 
+        liftArmUp(30, 350); 
+        driveBrake();
+        inchDriveP(18);
+        gyroTurningP(90);
+        inchDriveP(13.2);
+        liftArmDown(35, 700);
+        wait(100, msec);
+        Claw.set(false);
+        inchDriveP(-18);
+        gyroTurningP(-45);
+        inchDriveP(27);
+        Claw.set(true);
+        gyroTurningP(125);
+        inchDriveP(21);
+        liftArmUp(40, 300);
+        Claw.set(false);
+        inchDriveP(-43);
+        gyroTurningP(90);
+        inchDriveP(20);
+      // liftArmUp(100, 400);
+      // stopLift(); 
+      // liftArmDown(50,600);
+      // stopLift(); 
+      // liftArmUp(100, 800);
+      // stopLift(); 
+      // liftArmDown(50,950);
+      // stopLift();
       
 
-      //go to alliance goal
-      inchDriveP(13);
-      wait(300,msec);
-      liftArmDown(20,550);
-      //open claw
-      wait(150,msec);
+      // //go to alliance goal
+      // inchDriveP(13);
+      // wait(300,msec);
+      // liftArmDown(20,550);
+      // //open claw
+      // wait(150,msec);
 
-      //get pin and cup
-      inchDriveP(-10);
-      gyroTurningP(-40);
-      inchDriveP(20);
-      gyroTurningP(30);
-      inchDriveP(11);
-      //close claw
-      wait(300,msec);
+      // //get pin and cup
+      // inchDriveP(-10);
+      // gyroTurningP(-40);
+      // inchDriveP(20);
+      // gyroTurningP(30);
+      // inchDriveP(11);
+      // //close claw
+      // wait(300,msec);
 
-      //score on goal
-      gyroTurningP(130);
-      liftArmUp(100, 600);
-      inchDriveP(8);
-      liftArmDown(100,800);
-      wait(300,msec);
+      // //score on goal
+      // gyroTurningP(130);
+      // liftArmUp(100, 600);
+      // inchDriveP(8);
+      // liftArmDown(100,800);
+      // wait(300,msec);
       //open claw
 
 
@@ -519,7 +576,7 @@ void autonomous(void) {
        inchDriveP(4);      
       break;
 
-    case 4:
+    case 6:
       default:
       // Do nothing / Safe mode
       break;
