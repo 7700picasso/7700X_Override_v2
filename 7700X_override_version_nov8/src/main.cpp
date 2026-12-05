@@ -152,7 +152,7 @@ void gyroTurningP(double target){
 
 
 
-int selectedAuton = 5; // 0 = None, 1 = Red 1, 2 = Red 1.5, 2 = Red , 3 = Blue 1, 4 = Blue 2, 5 = Do Nothing
+int selectedAuton = 0; // 0 = None, 1 = Red 1, 2 = Red 2, 3 = Blue 1, 4 = Blue 2, 5 = Do Nothing
 
 // ============================================================================
 // 2. AUTON SELECTOR FUNCTIONS
@@ -327,59 +327,30 @@ void pre_auton(void) {
 void autonomous(void) {
   switch (selectedAuton) {
     case 1:
-    //RED RIGHT SIDE 15 SEC Auton
-      
+      //RED RIGHT SIDE 15 SEC Auton
+    
       //toggle
-        //THIS CODE FOR TOGGLE WORKS, DO NOT CHANGE
-        Claw.set(true);
-        wait(100, msec);
-        liftArmUp(40, 400); 
-        liftArmDown(80,450);
-        drive(-10,-10,15); 
-        liftArmUp(30, 350); 
-        driveBrake();
-        inchDriveP(18);
-        gyroTurningP(90);
-        inchDriveP(13.2);
-        liftArmDown(35, 700);
-        wait(100, msec);
-        Claw.set(false);
-      // liftArmUp(50, 800); //toggling 
-      // inchDriveP(5);
-      // wait(200, msec);
-      // liftArmDown(50, 800); //reseting
-      // wait(200, msec);
-      // inchDriveP(-5.75); 
-      // liftArmUp(50, 800); //toggling
-      // wait(300,msec);
-      // driveBrake(); 
-      
+      //THIS CODE FOR TOGGLE WORKS, DO NOT CHANGE
+      Claw.set(true);
+      wait(100, msec);
+      liftArmUp(40, 400); 
+      liftArmDown(80,450);
+      drive(-10,-10,15); 
+      liftArmUp(30, 350); 
+      driveBrake();
+      inchDriveP(18);
+      gyroTurningP(90);
+      inchDriveP(13.2);
+      liftArmDown(35, 700);
+      wait(100, msec);
+      Claw.set(false);
       //go to goal & score
-      // inchDriveP(5); // moving out of the way of the toggle
-      // liftArmDown(20, 750); 
-      // inchDriveP(23.5); //moving into position to turn
-      // wait(20,msec);
-      // gyroTurningP(89); //turning
-      // wait (300,msec);
-
       //go to loader & get a cup
-      // inchDriveP(56); //heading toward the loader
-      // wait(20,msec);
-      // gyroTurningP(83); //turning toward the loader
-      // wait(20,msec);
-      // inchDriveP(25.5); //driving into the loader
-      // wait(20,msec);
-      // closeClaw(); //closing the claw on the cup
-      // wait(20,msec);
-
       //go to alliance goal
-      // inchDriveP(-20); //backing up
-      // liftArmUp(50, 500); //preparing arm
-      // gyroTurningP(170); //turning around
+    
       break;
       
       case 2:
-
         //RED LEFT SIDE 15 SEC AUTON
 
         //toggle
@@ -434,7 +405,7 @@ void autonomous(void) {
 
     
     case 4:
-        
+      //BLUE RIGHT SIDE 15 SEC AUTON
         Claw.set(true);
         wait(100, msec);
         liftArmUp(40, 400); 
@@ -450,12 +421,9 @@ void autonomous(void) {
         Claw.set(false);
       break;
 
-      //SKILLS AUTON
-      //close claw
-
-      //toggle
-
     case 5:
+        //SKILLS AUTON
+
         Claw.set(true);
         wait(100, msec);
         liftArmUp(40, 400); 
@@ -473,86 +441,15 @@ void autonomous(void) {
         gyroTurningP(-45);
         inchDriveP(27);
         Claw.set(true);
+        wait(100, msec);
         gyroTurningP(125);
-        inchDriveP(21);
+        inchDriveP(20);
         liftArmUp(40, 300);
         Claw.set(false);
         inchDriveP(-43);
         gyroTurningP(90);
         inchDriveP(20);
-      // liftArmUp(100, 400);
-      // stopLift(); 
-      // liftArmDown(50,600);
-      // stopLift(); 
-      // liftArmUp(100, 800);
-      // stopLift(); 
-      // liftArmDown(50,950);
-      // stopLift();
-      
 
-      // //go to alliance goal
-      // inchDriveP(13);
-      // wait(300,msec);
-      // liftArmDown(20,550);
-      // //open claw
-      // wait(150,msec);
-
-      // //get pin and cup
-      // inchDriveP(-10);
-      // gyroTurningP(-40);
-      // inchDriveP(20);
-      // gyroTurningP(30);
-      // inchDriveP(11);
-      // //close claw
-      // wait(300,msec);
-
-      // //score on goal
-      // gyroTurningP(130);
-      // liftArmUp(100, 600);
-      // inchDriveP(8);
-      // liftArmDown(100,800);
-      // wait(300,msec);
-      //open claw
-
-
-      ///// different version ?????
-      //lift goes up
-      /* inchDriveP(10);
-      wait(500, msec);
-      //lift goes down
-      inchDriveP(-10);
-      //lift goes up again
-      wait(500, msec);
-      inchDriveP(14);
-      wait(200, msec);
-      gyroTurningP(90);
-      wait(200, msec);
-      inchDriveP(13);
-      wait(500, msec);
-      //lift goes down
-      //claw opens
-      gyroTurningP(160); // gyroturning is slightly off */
-      
-      //close the claw 
-      
-
-      //lift up
-      liftArmUp(40,400);
-
-      //drie forward to the goal 
-      inchDriveP(16);
-
-      //lift down and open claw 
-      liftArmDown(40,2000);
-      wait(2,msec);
-
-
-
-      //back up 
-
-      //turn left 
-
-      //drive foward 
 
       //turn right toward the loader
        LARM.spin(forward, 50, pct);
@@ -576,7 +473,6 @@ void autonomous(void) {
        inchDriveP(4);      
       break;
 
-    case 6:
       default:
       // Do nothing / Safe mode
       break;
