@@ -152,7 +152,7 @@ void gyroTurningP(double target){
 
 
 
-int selectedAuton = 0; // 0 = None, 1 = Red 1, 2 = Red 2, 3 = Blue 1, 4 = Blue 2, 5 = Do Nothing
+int selectedAuton = 5; // 0 = None, 1 = Red 1, 2 = Red 2, 3 = Blue 1, 4 = Blue 2, 5 = Do Nothing
 
 // ============================================================================
 // 2. AUTON SELECTOR FUNCTIONS
@@ -431,19 +431,21 @@ void autonomous(void) {
         drive(-10,-10,15); 
         liftArmUp(30, 350); 
         driveBrake();
-        inchDriveP(18);
-        gyroTurningP(90);
-        inchDriveP(13.2);
+        inchDriveP(16);
+        gyroTurningP(85);
+        inchDriveP(12.2);
         liftArmDown(35, 700);
         wait(100, msec);
         Claw.set(false);
-        inchDriveP(-18);
-        gyroTurningP(-45);
-        inchDriveP(27);
+        inchDriveP(-15);
+        gyroTurningP(-35);
+        inchDriveP(26);
         Claw.set(true);
         wait(100, msec);
-        gyroTurningP(125);
-        inchDriveP(20);
+        liftArmUp(40, 300);
+        inchDriveP(7);
+        gyroTurningP(130);
+        inchDriveP(15);
         liftArmUp(40, 300);
         Claw.set(false);
         inchDriveP(-43);
@@ -451,26 +453,26 @@ void autonomous(void) {
         inchDriveP(20);
 
 
-      //turn right toward the loader
-       LARM.spin(forward, 50, pct);
-       RARM.spin(forward, 50, pct);
-       wait(250,msec);
-       LARM.stop(brake); 
-       RARM.stop(brake);
-       inchDriveP(5);
-       LARM.spin(forward, -50, pct);
-       RARM.spin(forward, -50, pct);
-       wait(250,msec);
-       LARM.stop(brake); 
-       RARM.stop(brake);
-       drive(-100, -100, 400);
-       wait(250,msec);
-       LARM.spin(forward, 100, pct);
-       RARM.spin(forward, 100, pct);
-       wait(250,msec);
-       LARM.stop(brake); 
-       RARM.stop(brake);
-       inchDriveP(4);      
+      // //turn right toward the loader
+      //  LARM.spin(forward, 50, pct);---Useless
+      //  RARM.spin(forward, 50, pct);
+      //  wait(250,msec);
+      //  LARM.stop(brake); 
+      //  RARM.stop(brake);
+      //  inchDriveP(5);
+      //  LARM.spin(forward, -50, pct);
+      //  RARM.spin(forward, -50, pct);
+      //  wait(250,msec);
+      //  LARM.stop(brake); 
+      //  RARM.stop(brake);
+      //  drive(-100, -100, 400);
+      //  wait(250,msec);
+      //  LARM.spin(forward, 100, pct);
+      //  RARM.spin(forward, 100, pct);
+      //  wait(250,msec);
+      //  LARM.stop(brake); 
+      //  RARM.stop(brake);
+      //  inchDriveP(4);      
       break;
 
       default:
